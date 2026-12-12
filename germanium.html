@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Germanium (Ge) - Nguyên Tố Bán Dẫn | Dự Án STEM Hóa Học</title>
+    <style>
+        :root {
+            --bg-dark: #060d13;
+            --bg-panel: rgba(15, 29, 42, 0.78);
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --accent-secondary: #06b6d4;
+            --valence: #f59e0b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(16, 185, 129, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 13, 19, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: #041014;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 65px 6% 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #ffffff, #6ee7b7, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.12rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 6% 70px;
+        }
+
+        .section-heading {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-heading::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-secondary));
+            border-radius: 4px;
+        }
+
+        /* Overview Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 28px;
+            margin-bottom: 55px;
+        }
+
+        @media (max-width: 850px) {
+            .overview-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Periodic Element Card */
+        .periodic-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), inset 0 0 25px rgba(16, 185, 129, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .periodic-card::after {
+            content: "32";
+            position: absolute;
+            right: -12px;
+            bottom: -24px;
+            font-size: 8.5rem;
+            font-weight: 900;
+            color: rgba(16, 185, 129, 0.06);
+            pointer-events: none;
+        }
+
+        .p-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .p-shells {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+
+        .p-symbol {
+            font-size: 6.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 18px 0;
+            color: #fff;
+            text-shadow: 0 0 28px var(--accent-glow);
+        }
+
+        .p-bottom {
+            text-align: center;
+        }
+
+        .p-bottom h2 {
+            font-size: 1.75rem;
+            margin-bottom: 4px;
+        }
+
+        .p-bottom span {
+            color: var(--accent);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* Bohr Atom Visualizer */
+        .atom-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .atom-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .atom-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .atom-stage {
+            position: relative;
+            width: 290px;
+            height: 290px;
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nucleus {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f87171, #b91c1c);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #fff;
+            z-index: 10;
+        }
+
+        .shell {
+            position: absolute;
+            border: 1px dashed rgba(148, 163, 184, 0.32);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .electron {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-secondary);
+            box-shadow: 0 0 8px var(--accent-secondary);
+            top: 50%;
+            left: 50%;
+        }
+
+        .electron.valence {
+            width: 10px;
+            height: 10px;
+            background-color: var(--valence);
+            box-shadow: 0 0 10px var(--valence);
+        }
+
+        @keyframes orbitCW {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes orbitCCW {
+            from { transform: translate(-50%, -50%) rotate(360deg); }
+            to { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+
+        .atom-caption {
+            text-align: center;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .atom-caption strong {
+            color: var(--valence);
+        }
+
+        /* Interactive Semiconductor Lab */
+        .lab-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 55px;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .lab-grid { grid-template-columns: 1fr; }
+        }
+
+        .crystal-box {
+            background: #07111a;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #semiconductor-canvas {
+            width: 100%;
+            max-width: 400px;
+            height: 220px;
+            border-radius: 10px;
+            background: radial-gradient(circle at center, #0c1f2e 0%, #050b11 100%);
+        }
+
+        .meter-bar {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            background: rgba(15, 29, 42, 0.9);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .lab-controls h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .lab-controls p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .slider-group {
+            margin-bottom: 18px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+            cursor: pointer;
+            height: 8px;
+            border-radius: 5px;
+        }
+
+        .preset-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .preset-btn {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: var(--accent);
+            color: #041014;
+            border-color: var(--accent);
+        }
+
+        /* Properties Table */
+        .table-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 55px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(6, 13, 19, 0.45);
+        }
+
+        td {
+            padding: 15px 24px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        td:first-child {
+            color: var(--text-muted);
+            width: 42%;
+            font-weight: 500;
+        }
+
+        td:last-child {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Applications Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .app-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        .app-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .app-card h3 {
+            color: var(--accent);
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 6%;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(6, 13, 19, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo"><span class="logo-badge">Ge</span> GERMANIUM</a>
+        <ul class="nav-links">
+            <li><a href="#tong-quan">Cấu tạo nguyên tử</a></li>
+            <li><a href="#thi-nghiem">Mô phỏng bán dẫn</a></li>
+            <li><a href="#thong-so">Thông số hóa học</a></li>
+            <li><a href="#ung-dung">Ứng dụng</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="tag-pill">Á kim • Nhóm IVA • Chu kỳ 4</div>
+        <h1>Nguyên Tố Germanium (Ge)</h1>
+        <p>Vật liệu bán dẫn đặt nền móng cho kỷ nguyên bóng bán dẫn (Transistor), quang học hồng ngoại và công nghệ cáp quang tốc độ cao.</p>
+    </header>
+
+    <main class="container">
+        
+        <h2 id="tong-quan" class="section-heading">Tổng quan & Mô hình nguyên tử Bohr</h2>
+        <div class="overview-grid">
+            <div class="periodic-card">
+                <div class="p-top">
+                    <span>32</span>
+                    <div class="p-shells">
+                        <span>2</span>
+                        <span>8</span>
+                        <span>18</span>
+                        <span>4</span>
+                    </div>
+                </div>
+                <div class="p-symbol">Ge</div>
+                <div class="p-bottom">
+                    <h2>Germanium</h2>
+                    <span>72,630 amu • Á kim (Metalloid)</span>
+                </div>
+            </div>
+
+            <div class="atom-panel">
+                <div class="atom-header">
+                    <h3>Cấu trúc 4 lớp vỏ electron (Z = 32)</h3>
+                    <div class="legend">
+                        <div class="legend-item"><span class="dot" style="background: var(--accent-secondary);"></span> Lớp trong (28e)</div>
+                        <div class="legend-item"><span class="dot" style="background: var(--valence);"></span> Hóa trị (4e)</div>
+                    </div>
+                </div>
+
+                <div class="atom-stage" id="atom-stage">
+                    <div class="nucleus">+32</div>
+                </div>
+
+                <p class="atom-caption">
+                    Cấu hình electron: <strong>[Ar] 3d¹⁰ 4s² 4p²</strong> • Có <strong>4 electron hóa trị</strong> ở lớp ngoài cùng tạo mạng tinh thể kim cương đặc trưng.
+                </p>
+            </div>
+        </div>
+
+        <h2 id="thi-nghiem" class="section-heading">Thí nghiệm tương tác: Hiệu ứng bán dẫn theo nhiệt độ</h2>
+        <div class="lab-card">
+            <div class="lab-grid">
+                <div class="crystal-box">
+                    <canvas id="semiconductor-canvas" width="400" height="220"></canvas>
+                    <div class="meter-bar">
+                        <span>Độ dẫn điện: <strong id="cond-text" style="color: var(--accent);">Trung bình</strong></span>
+                        <span id="status-badge" class="status-badge" style="background: rgba(16,185,129,0.2); color: #6ee7b7;">Bán dẫn chuẩn</span>
+                    </div>
+                </div>
+
+                <div class="lab-controls">
+                    <h3>Khảo sát tính chất bán dẫn của Germanium</h3>
+                    <p>Khác với kim loại, khi tăng nhiệt độ hoặc chiếu ánh sáng hồng ngoại, các liên kết cộng hóa trị trong tinh thể Germanium bị phá vỡ, giải phóng nhiều <strong>electron tự do</strong> giúp dòng điện chạy qua dễ dàng hơn.</p>
+                    
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>Nhiệt độ tinh thể:</span>
+                            <span id="temp-display" style="color: var(--accent);">25 °C (300 K)</span>
+                        </div>
+                        <input type="range" id="temp-slider" min="-200" max="150" value="25">
+                    </div>
+
+                    <div class="preset-btns">
+                        <button class="preset-btn" onclick="setTemp(-196)">❄️ Nitơ lỏng (-196°C)</button>
+                        <button class="preset-btn active" onclick="setTemp(25)">🌡️ Nhiệt độ phòng (25°C)</button>
+                        <button class="preset-btn" onclick="setTemp(120)">🔥 Gia nhiệt cao (120°C)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="thong-so" class="section-heading">Thông số hóa lý cơ bản</h2>
+        <div class="table-card">
+            <table>
+                <tr>
+                    <td>Tên gọi (Quốc tế / Tiếng Việt)</td>
+                    <td>Germanium / Gecmani</td>
+                </tr>
+                <tr>
+                    <td>Ký hiệu hóa học & Số hiệu (Z)</td>
+                    <td>Ge • Z = 32</td>
+                </tr>
+                <tr>
+                    <td>Nguyên tử khối trung bình</td>
+                    <td>72,630 amu</td>
+                </tr>
+                <tr>
+                    <td>Phân loại & Vị trí</td>
+                    <td>Á kim • Chu kỳ 4, Nhóm IVA</td>
+                </tr>
+                <tr>
+                    <td>Số oxi hóa phổ biến</td>
+                    <td>+4, +2, -4</td>
+                </tr>
+                <tr>
+                    <td>Độ âm điện (Pauling)</td>
+                    <td>2,01</td>
+                </tr>
+                <tr>
+                    <td>Điểm nóng chảy / Điểm sôi</td>
+                    <td>938,25 °C / 2.833 °C</td>
+                </tr>
+                <tr>
+                    <td>Khối lượng riêng (20°C)</td>
+                    <td>5,323 g/cm³</td>
+                </tr>
+                <tr>
+                    <td>Lịch sử phát hiện</td>
+                    <td>Mendeleev tiên đoán năm 1869 ("Eka-silic"), Clemens Winkler tìm ra năm 1886</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2 id="ung-dung" class="section-heading">Ứng dụng thực tiễn & Công nghệ cao</h2>
+        <div class="apps-grid">
+            <div class="app-card">
+                <span class="app-icon">🌐</span>
+                <h3>Lõi cáp quang Internet</h3>
+                <p>Germanium dioxide (GeO₂) được pha vào lõi thủy tinh của sợi quang học để tăng chiết suất, giúp tín hiệu ánh sáng truyền đi hàng nghìn km mà không bị suy hao.</p>
+            </div>
+            <div class="app-card">
+                <span class="app-icon">🔭</span>
+                <h3>Camera nhiệt & Quang học hồng ngoại</h3>
+                <p>Tinh thể Germanium trong suốt với tia hồng ngoại nhưng chắn ánh sáng thường, là vật liệu chế tạo thấu kính camera tầm nhiệt, kính nhìn đêm và cảm biến vệ tinh.</p>
+            </div>
+            <div class="app-card">
+                <span class="app-icon">⚡</span>
+                <h3>Vi mạch tốc độ cao & Pin mặt trời</h3>
+                <p>Hợp kim Silicon-Germanium (SiGe) giúp chip vi xử lý và mạng 5G đạt tốc độ xung nhịp siêu cao; tế bào quang điện nền Ge đạt hiệu suất tối đa trên tàu vũ trụ.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Dự án STEM Hóa Học • Trang thông tin tương tác nguyên tố Germanium (Ge - Z = 32)</p>
+    </footer>
+
+    <script>
+        // 1. Tạo mô hình nguyên tử Bohr động 4 lớp vỏ: 2 - 8 - 18 - 4
+        const stage = document.getElementById('atom-stage');
+        const shellsConfig = [
+            { count: 2, radius: 42, speed: '5s', dir: 'orbitCW', isValence: false },
+            { count: 8, radius: 72, speed: '9s', dir: 'orbitCCW', isValence: false },
+            { count: 18, radius: 105, speed: '14s', dir: 'orbitCW', isValence: false },
+            { count: 4, radius: 136, speed: '18s', dir: 'orbitCCW', isValence: true }
+        ];
+
+        shellsConfig.forEach(cfg => {
+            const shell = document.createElement('div');
+            shell.className = 'shell';
+            shell.style.width = `${cfg.radius * 2}px`;
+            shell.style.height = `${cfg.radius * 2}px`;
+            shell.style.animation = `${cfg.dir} ${cfg.speed} linear infinite`;
+
+            for (let i = 0; i < cfg.count; i++) {
+                const angle = (360 / cfg.count) * i;
+                const el = document.createElement('div');
+                el.className = cfg.isValence ? 'electron valence' : 'electron';
+                const rad = angle * (Math.PI / 180);
+                const x = Math.cos(rad) * cfg.radius;
+                const y = Math.sin(rad) * cfg.radius;
+                el.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                shell.appendChild(el);
+            }
+            stage.appendChild(shell);
+        });
+
+        // 2. Mô phỏng chuyển động electron bán dẫn trên Canvas
+        const canvas = document.getElementById('semiconductor-canvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('temp-slider');
+        const tempDisplay = document.getElementById('temp-display');
+        const condText = document.getElementById('cond-text');
+        const statusBadge = document.getElementById('status-badge');
+
+        let currentTemp = 25;
+        const atoms = [];
+        const cols = 6, rows = 3;
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                atoms.push({
+                    x: 45 + c * 62,
+                    y: 45 + r * 65
+                });
+            }
+        }
+
+        const carriers = [];
+        for (let i = 0; i < 28; i++) {
+            carriers.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: 0.5 + Math.random() * 1.5,
+                vy: (Math.random() - 0.5) * 1.2
+            });
+        }
+
+        function setTemp(val) {
+            slider.value = val;
+            updateTempUI(val);
+        }
+
+        function updateTempUI(val) {
+            currentTemp = parseInt(val);
+            const kelvin = currentTemp + 273;
+            tempDisplay.textContent = `${currentTemp} °C (${kelvin} K)`;
+
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            if (currentTemp === -196) document.querySelectorAll('.preset-btn')[0].classList.add('active');
+            if (currentTemp === 25) document.querySelectorAll('.preset-btn')[1].classList.add('active');
+            if (currentTemp === 120) document.querySelectorAll('.preset-btn')[2].classList.add('active');
+
+            if (currentTemp < -80) {
+                condText.textContent = "Rất thấp (Gần như cách điện)";
+                condText.style.color = "#38bdf8";
+                statusBadge.textContent = "Đóng băng hạt tải";
+                statusBadge.style.background = "rgba(56, 189, 248, 0.2)";
+                statusBadge.style.color = "#7dd3fc";
+            } else if (currentTemp <= 60) {
+                condText.textContent = "Trung bình (Bán dẫn nhạy)";
+                condText.style.color = "#10b981";
+                statusBadge.textContent = "Bán dẫn chuẩn";
+                statusBadge.style.background = "rgba(16, 185, 129, 0.2)";
+                statusBadge.style.color = "#6ee7b7";
+            } else {
+                condText.textContent = "Cao (Dẫn điện mạnh)";
+                condText.style.color = "#f59e0b";
+                statusBadge.textContent = "Giải phóng nhiều e⁻";
+                statusBadge.style.background = "rgba(245, 158, 11, 0.2)";
+                statusBadge.style.color = "#fcd34d";
+            }
+        }
+
+        slider.addEventListener('input', (e) => updateTempUI(e.target.value));
+
+        function animateCrystal() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Vẽ liên kết mạng tinh thể Ge
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.22)';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < atoms.length; i++) {
+                for (let j = i + 1; j < atoms.length; j++) {
+                    const dx = atoms[i].x - atoms[j].x;
+                    const dy = atoms[i].y - atoms[j].y;
+                    if (Math.hypot(dx, dy) < 75) {
+                        ctx.beginPath();
+                        ctx.moveTo(atoms[i].x, atoms[i].y);
+                        ctx.lineTo(atoms[j].x, atoms[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Vẽ các nút nguyên tử Ge
+            const jitter = Math.max(0.2, (currentTemp + 200) / 140);
+            atoms.forEach(a => {
+                const jx = a.x + (Math.random() - 0.5) * jitter;
+                const jy = a.y + (Math.random() - 0.5) * jitter;
+                ctx.beginPath();
+                ctx.arc(jx, jy, 9, 0, Math.PI * 2);
+                ctx.fillStyle = '#0f293a';
+                ctx.fill();
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#a7f3d0';
+                ctx.font = 'bold 8px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Ge', jx, jy);
+            });
+
+            // Số lượng và tốc độ electron tự do phụ thuộc nhiệt độ
+            const activeCount = Math.max(2, Math.round(((currentTemp + 200) / 350) * carriers.length));
+            const speedFactor = Math.max(0.25, (currentTemp + 210) / 110);
+
+            for (let i = 0; i < activeCount; i++) {
+                const c = carriers[i];
+                c.x += c.vx * speedFactor;
+                c.y += c.vy * speedFactor + (Math.random() - 0.5) * (speedFactor * 0.6);
+
+                if (c.x > canvas.width) c.x = 0;
+                if (c.y < 0) c.y = canvas.height;
+                if (c.y > canvas.height) c.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#f59e0b';
+                ctx.shadowColor = '#f59e0b';
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+
+            requestAnimationFrame(animateCrystal);
+        }
+
+        updateTempUI(25);
+        animateCrystal();
+    </script>
+</body>
+</html>
